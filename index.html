@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>THANH MINH XX88 | Bio Link</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #0d1117;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18) 0%, transparent 55%),
+                linear-gradient(rgba(13, 17, 23, 0.85), rgba(10, 12, 16, 0.96)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://w3.org fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 45px 18px 80px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-wrapper {
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #ffffff, #d4af37);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, #1e222b 0%, #0b0d12 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #0b0d12;
+        }
+
+        .logo-tm {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(180deg, #ffe58f 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .logo-xx88 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f5d061;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+        .profile-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-align: center;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .verified-badge {
+            width: 21px;
+            height: 21px;
+            flex-shrink: 0;
+        }
+
+        .profile-sub {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 3.5px;
+            color: rgba(255, 255, 255, 0.72);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .profile-greeting {
+            font-size: 14.5px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .links-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            color: #111111;
+            text-decoration: none;
+            padding: 13px 16px;
+            border-radius: 16px;
+            border: 2.5px solid #000000;
+            box-shadow: 0 5px 0 #000000;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            cursor: pointer;
+        }
+
+        .link-card:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #000000;
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            border: 1.8px solid #111111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-right: 14px;
+            background-color: #fafafa;
+        }
+
+        .icon-box svg {
+            width: 23px;
+            height: 23px;
+            stroke: #111111;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 3px;
+        }
+
+        .card-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #0f0f0f;
+            line-height: 1.25;
+            text-transform: uppercase;
+        }
+
+        .badge {
+            background-color: #111111;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 99px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            font-weight: 500;
+            color: #6b7280;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .arrow-icon {
+            margin-left: 10px;
+            color: #888888;
+            flex-shrink: 0;
+        }
+
+        .floating-chat {
+            position: fixed;
+            bottom: 22px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: #111111;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            z-index: 100;
+            cursor: pointer;
+        }
+
+        .floating-chat svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="avatar-wrapper">
+            <div class="avatar-inner">
+                <span class="logo-tm">TM</span>
+                <span class="logo-xx88">XX88</span>
+            </div>
+        </div>
+
+        <h1 class="profile-name">
+            THANH MINH XX88
+            <svg class="verified-badge" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.8 4.2L18.4 3.8L19.8 7.1L22.8 9.2L21.9 12.7L23.3 16L20.6 18.4L19.7 21.9L16.1 22.1L13.6 24.7L10.4 23.1L6.9 24.1L5 21L1.5 20.1L1.6 16.5L-0.5 13.6L1.5 10.6L1 7L4.4 5.7L6.2 2.6L9.7 3.4L12 2Z" fill="#1D9BF0"/>
+                <path d="M8.5 12.5L10.8 14.8L15.8 9.5" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </h1>
+
+        <div class="profile-sub">THANH MINH • XX88</div>
+        <p class="profile-greeting">Xin chào tất cả mọi người !</p>
+
+        <div class="links-list">
+            <!-- Dòng 1: Game XX88 -->
+            <a id="btn-game" href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="6" width="20" height="12" rx="4"/>
+                        <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-title-row">
+                        <span class="card-title">GAME XX88</span>
+                        <span class="badge">HOT</span>
+                    </div>
+                    <div class="card-subtitle">Đăng ký ngay • +58K + 100% NẠP ĐẦU</div>
+                </div>
+                <div class="arrow-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+            </a>
+
+            <!-- Dòng 2: Liên hệ Adm Thanh Minh -->
+            <a id="btn-adm" href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-title-row">
+                        <span class="card-title">LIÊN HỆ ADM THANH MINH</span>
+                    </div>
+                    <div class="card-subtitle">@thanhminh211 • Nhắn tin riêng</div>
+                </div>
+                <div class="arrow-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+            </a>
+
+            <!-- Dòng 3: Nhóm giao lưu -->
+            <a id="btn-group" href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-title-row">
+                        <span class="card-title">NHÓM GIAO LƯU THANH MINH</span>
+                    </div>
+                    <div class="card-subtitle">Nhóm giao lưu Telegram</div>
+                </div>
+                <div class="arrow-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+            </a>
+
+            <!-- Dòng 4: Dịch vụ GSM, IP Sạch, Voucher MB -->
+            <a id="btn-service" href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <div class="card-title-row">
+                        <span class="card-title">THUÊ SIM GSM • IP SẠCH • VOUCHER MB</span>
+                        <span class="badge">NEW</span>
+                    </div>
+                    <div class="card-subtitle">Dịch vụ MMO • Hỗ trợ 24/7</div>
+                </div>
+                <div class="arrow-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Nút chat nhanh góc dưới bên phải -->
+    <a id="btn-float" href="#" target="_blank" rel="noopener noreferrer" class="floating-chat" aria-label="Chat với Admin">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 5.92 2 10.75c0 2.75 1.46 5.2 3.75 6.81V22l4.12-2.26c.68.19 1.39.29 2.13.29 5.52 0 10-3.92 10-8.75S17.52 2 12 2zm-3 10.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm3 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm3 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+        </svg>
+    </a>
+
+    <script>
+        const gameLink = "http://gioithieu.xx88." + "city/?referralCode=xnv1225";
+        const admLink = "https://t." + "me/thanhminh211";
+        const groupLink = "https://t." + "me/vngsmrent_channel";
+
+        document.getElementById("btn-game").href = gameLink;
+        document.getElementById("btn-adm").href = admLink;
+        document.getElementById("btn-group").href = groupLink;
+        document.getElementById("btn-service").href = admLink;
+        document.getElementById("btn-float").href = admLink;
+    </script>
+
+</body>
+</html>
