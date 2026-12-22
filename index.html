@@ -18,16 +18,33 @@
 
         body {
             min-height: 100vh;
-            background-color: #0d1117;
+            background-color: #090b10;
+            /* Ảnh bìa hoa văn công nghệ & vàng kim nhúng trực tiếp */
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18) 0%, transparent 55%),
-                linear-gradient(rgba(13, 17, 23, 0.85), rgba(10, 12, 16, 0.96)),
-                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://w3.org fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+                radial-gradient(circle at 50% 12%, rgba(212, 175, 55, 0.22) 0%, rgba(0, 229, 255, 0.08) 32%, transparent 65%),
+                linear-gradient(180deg, rgba(9, 11, 16, 0.55) 0%, rgba(7, 9, 13, 0.94) 100%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://w3.org fill='none' stroke-width='1'%3E%3Cpath d='M0 60h30l10-10h40l10 10h30M60 0v30l10 10v40l-10 10v30' stroke='%23d4af37' stroke-opacity='0.16'/%3E%3Cpath d='M20 20h20l10 10h20l10-10h20M20 100h20l10-10h20l10 10h20' stroke='%2300e5ff' stroke-opacity='0.12'/%3E%3Ccircle cx='30' cy='60' r='2.5' fill='%2300e5ff' fill-opacity='0.3'/%3E%3Ccircle cx='90' cy='60' r='2.5' fill='%2300e5ff' fill-opacity='0.3'/%3E%3Ccircle cx='60' cy='30' r='2.5' fill='%23d4af37' fill-opacity='0.35'/%3E%3Ccircle cx='60' cy='90' r='2.5' fill='%23d4af37' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
             color: #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 45px 18px 80px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Viền hoa văn khung góc trên đồng bộ ảnh bìa */
+        .bg-frame-top {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 240px;
+            pointer-events: none;
+            z-index: 0;
         }
 
         .container {
@@ -36,51 +53,60 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            position: relative;
+            z-index: 1;
         }
 
-        .avatar-wrapper {
-            width: 118px;
-            height: 118px;
+        /* Nút loa điều khiển nhạc góc trên trái */
+        .music-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            padding: 4px;
-            background: linear-gradient(135deg, #ffffff, #d4af37);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+            background: rgba(15, 17, 23, 0.88);
+            border: 1.5px solid #d4af37;
+            color: #ffe58f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .music-btn.playing svg {
+            animation: spinSlow 4s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Avatar nghệ thuật sắc nét nhúng sẵn */
+        .avatar-wrapper {
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, #00e5ff 0%, #ffffff 45%, #d4af37 100%);
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.35), 0 0 15px rgba(0, 229, 255, 0.25);
             margin-bottom: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .avatar-inner {
+        .avatar-svg {
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: radial-gradient(circle at center, #1e222b 0%, #0b0d12 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #0b0d12;
+            display: block;
+            background: #0b0e14;
         }
 
-        .logo-tm {
-            font-size: 30px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            background: linear-gradient(180deg, #ffe58f 0%, #d4af37 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1;
-        }
-
-        .logo-xx88 {
-            font-size: 13px;
-            font-weight: 700;
-            color: #f5d061;
-            letter-spacing: 1px;
-            margin-top: 3px;
-        }
-
+        /* Profile Header */
         .profile-name {
             display: flex;
             align-items: center;
@@ -91,7 +117,7 @@
             letter-spacing: 0.4px;
             text-align: center;
             margin-bottom: 6px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            text-shadow: 0 2px 12px rgba(0,0,0,0.8);
         }
 
         .verified-badge {
@@ -104,20 +130,23 @@
             font-size: 11.5px;
             font-weight: 600;
             letter-spacing: 3.5px;
-            color: rgba(255, 255, 255, 0.72);
+            color: rgba(255, 255, 255, 0.85);
             text-transform: uppercase;
             margin-bottom: 12px;
             text-align: center;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.8);
         }
 
         .profile-greeting {
             font-size: 14.5px;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.92);
+            color: rgba(255, 255, 255, 0.95);
             margin-bottom: 30px;
             text-align: center;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.8);
         }
 
+        /* Link Buttons List */
         .links-list {
             width: 100%;
             display: flex;
@@ -242,12 +271,72 @@
 </head>
 <body>
 
+    <!-- Hoa văn khung viền công nghệ & vàng kim ở nền trên -->
+    <svg class="bg-frame-top" viewBox="0 0 480 240" fill="none" xmlns="http://w3.org">
+        <path d="M12 180V55L55 12H165L185 32H295L315 12H425L468 55V180" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.7"/>
+        <path d="M24 150V65L65 24H155L175 44H305L325 24H415L456 65V150" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.55"/>
+        <circle cx="12" cy="180" r="3.5" fill="#D4AF37"/>
+        <circle cx="468" cy="180" r="3.5" fill="#D4AF37"/>
+        <circle cx="24" cy="150" r="3" fill="#00E5FF"/>
+        <circle cx="456" cy="150" r="3" fill="#00E5FF"/>
+        <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="480" y2="240" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFE58F"/>
+                <stop offset="0.5" stop-color="#D4AF37"/>
+                <stop offset="1" stop-color="#00E5FF"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- File nhạc nền -->
+    <audio id="bg-music" src="nhac.mp3" loop preload="auto"></audio>
+
+    <!-- Nút bật/tắt nhạc góc trên trái -->
+    <button id="music-toggle" class="music-btn" aria-label="Bật tắt nhạc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+    </button>
+
     <div class="container">
+        <!-- Avatar nghệ thuật TM XX88 nhúng sẵn bằng vector siêu nét -->
         <div class="avatar-wrapper">
-            <div class="avatar-inner">
-                <span class="logo-tm">TM</span>
-                <span class="logo-xx88">XX88</span>
-            </div>
+            <svg class="avatar-svg" viewBox="0 0 200 200" xmlns="http://w3.org">
+                <defs>
+                    <radialGradient id="bgAvt" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#19212e"/>
+                        <stop offset="100%" stop-color="#080a0f"/>
+                    </radialGradient>
+                    <linearGradient id="goldText" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FFF3B8"/>
+                        <stop offset="50%" stop-color="#D4AF37"/>
+                        <stop offset="100%" stop-color="#8C6814"/>
+                    </linearGradient>
+                    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00E5FF"/>
+                        <stop offset="100%" stop-color="#0077FF"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="100" fill="url(#bgAvt)"/>
+                <!-- Vòng mạch công nghệ -->
+                <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldText)" stroke-width="1.5" stroke-dasharray="14 6 3 6"/>
+                <circle cx="100" cy="100" r="78" fill="none" stroke="url(#cyanGlow)" stroke-width="1" stroke-opacity="0.7"/>
+                <!-- Khung viền họa tiết 4 góc -->
+                <path d="M100 10 L108 22 L100 28 L92 22 Z" fill="#00E5FF"/>
+                <path d="M100 190 L108 178 L100 172 L92 178 Z" fill="#00E5FF"/>
+                <path d="M10 100 L22 92 L28 100 L22 108 Z" fill="#D4AF37"/>
+                <path d="M190 100 L178 92 L172 100 L178 108 Z" fill="#D4AF37"/>
+                <!-- Chữ TM nghệ thuật sắc nét -->
+                <text x="100" y="96" text-anchor="middle" font-family="'Cinzel', serif" font-weight="900" font-size="52" fill="url(#goldText)" stroke="#00E5FF" stroke-width="0.6" letter-spacing="2">TM</text>
+                <!-- Đường gạch công nghệ giữa -->
+                <line x1="42" y1="108" x2="158" y2="108" stroke="url(#cyanGlow)" stroke-width="1.5"/>
+                <circle cx="42" cy="108" r="2.5" fill="#00E5FF"/>
+                <circle cx="158" cy="108" r="2.5" fill="#00E5FF"/>
+                <!-- Chữ XX88 sắc nét bên dưới -->
+                <text x="100" y="146" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="800" font-size="32" fill="#FFFFFF" stroke="url(#goldText)" stroke-width="1" letter-spacing="3">XX88</text>
+            </svg>
         </div>
 
         <h1 class="profile-name">
@@ -351,6 +440,7 @@
     </a>
 
     <script>
+        // Gắn đầy đủ 4 đường link
         const gameLink = "http://gioithieu.xx88." + "city/?referralCode=xnv1225";
         const admLink = "https://t." + "me/thanhminh211";
         const groupLink = "https://t." + "me/vngsmrent_channel";
@@ -360,6 +450,45 @@
         document.getElementById("btn-group").href = groupLink;
         document.getElementById("btn-service").href = admLink;
         document.getElementById("btn-float").href = admLink;
+
+        // Xử lý tự động phát nhạc thông minh
+        const audio = document.getElementById("bg-music");
+        const musicBtn = document.getElementById("music-toggle");
+        let isPlaying = false;
+
+        function startMusic() {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.classList.add("playing");
+                    removeInteractionListeners();
+                }).catch(() => {});
+            }
+        }
+
+        function removeInteractionListeners() {
+            document.removeEventListener("click", startMusic);
+            document.removeEventListener("touchstart", startMusic);
+            document.removeEventListener("scroll", startMusic);
+        }
+
+        window.addEventListener("load", startMusic);
+        document.addEventListener("click", startMusic);
+        document.addEventListener("touchstart", startMusic);
+        document.addEventListener("scroll", startMusic);
+
+        musicBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                musicBtn.classList.remove("playing");
+            } else {
+                audio.play();
+                isPlaying = true;
+                musicBtn.classList.add("playing");
+            }
+        });
     </script>
 
 </body>
