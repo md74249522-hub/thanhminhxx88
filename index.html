@@ -118,33 +118,6 @@
             z-index: 1;
         }
 
-        /* Nút loa điều khiển nhạc góc trên trái */
-        .music-btn {
-            position: fixed;
-            top: 18px;
-            left: 18px;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: rgba(15, 17, 23, 0.88);
-            border: 1.5px solid #d4af37;
-            color: #ffe58f;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 100;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-        }
-
-        .music-btn.playing svg {
-            animation: spinSlow 4s linear infinite;
-        }
-
-        @keyframes spinSlow {
-            100% { transform: rotate(360deg); }
-        }
-
         /* Avatar nghệ thuật sắc nét nhúng sẵn */
         .avatar-wrapper {
             width: 124px;
@@ -359,15 +332,6 @@
     <!-- File nhạc nền -->
     <audio id="bg-music" src="nhac.mp3" loop preload="auto"></audio>
 
-    <!-- Nút bật/tắt nhạc góc trên trái -->
-    <button id="music-toggle" class="music-btn" aria-label="Bật tắt nhạc">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-        </svg>
-    </button>
-
     <div class="container">
         <!-- Avatar nghệ thuật TM XX88 nhúng sẵn bằng vector siêu nét -->
         <div class="avatar-wrapper">
@@ -503,7 +467,7 @@
     </a>
 
     <script>
-        // Gắn đầy đủ các đường link
+        // Gắn đầy đủ 3 đường link chính xác của bạn
         const gameLink = "http://xx88.city";
         const admLink = "https://t.me";
         const groupLink = "https://t.me";
@@ -514,34 +478,15 @@
         document.getElementById("btn-service").href = admLink;
         document.getElementById("btn-float").href = admLink;
 
-        // Xử lý màn hình chào & bật nhạc
+        // Xử lý màn hình chào & tự phát nhạc khi chạm
         const welcomeScreen = document.getElementById("welcome-screen");
         const audio = document.getElementById("bg-music");
-        const musicBtn = document.getElementById("music-toggle");
-        let isPlaying = false;
 
         welcomeScreen.addEventListener("click", () => {
             welcomeScreen.classList.add("hidden");
-            audio.play().then(() => {
-                isPlaying = true;
-                musicBtn.classList.add("playing");
-            }).catch((err) => {
+            audio.play().catch((err) => {
                 console.log("Không thể phát nhạc:", err);
             });
-        });
-
-        // Nút bật/tắt nhạc góc trên trái
-        musicBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (isPlaying) {
-                audio.pause();
-                isPlaying = false;
-                musicBtn.classList.remove("playing");
-            } else {
-                audio.play();
-                isPlaying = true;
-                musicBtn.classList.add("playing");
-            }
         });
     </script>
 
