@@ -19,11 +19,10 @@
         body {
             min-height: 100vh;
             background-color: #090b10;
-            /* Ảnh bìa hoa văn công nghệ & vàng kim nhúng trực tiếp */
             background-image: 
                 radial-gradient(circle at 50% 12%, rgba(212, 175, 55, 0.22) 0%, rgba(0, 229, 255, 0.08) 32%, transparent 65%),
                 linear-gradient(180deg, rgba(9, 11, 16, 0.55) 0%, rgba(7, 9, 13, 0.94) 100%),
-                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://w3.org fill='none' stroke-width='1'%3E%3Cpath d='M0 60h30l10-10h40l10 10h30M60 0v30l10 10v40l-10 10v30' stroke='%23d4af37' stroke-opacity='0.16'/%3E%3Cpath d='M20 20h20l10 10h20l10-10h20M20 100h20l10-10h20l10 10h20' stroke='%2300e5ff' stroke-opacity='0.12'/%3E%3Ccircle cx='30' cy='60' r='2.5' fill='%2300e5ff' fill-opacity='0.3'/%3E%3Ccircle cx='90' cy='60' r='2.5' fill='%2300e5ff' fill-opacity='0.3'/%3E%3Ccircle cx='60' cy='30' r='2.5' fill='%23d4af37' fill-opacity='0.35'/%3E%3Ccircle cx='60' cy='90' r='2.5' fill='%23d4af37' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://w3.org' fill='none' stroke-width='1'%3E%3Cpath d='M0 60h30l10-10h40l10 10h30M60 0v30l10 10v40l-10 10v30' stroke='%23d4af37' stroke-opacity='0.16'/%3E%3Cpath d='M20 20h20l10 10h20l10-10h20M20 100h20l10-10h20l10 10h20' stroke='%2300e5ff' stroke-opacity='0.12'/%3E%3Ccircle cx='30' cy='60' r='2.5' fill='%2300e5ff' fill-opacity='0.3'/%3E%3Ccircle cx='90' cy='60' r='2.5' fill='%2300e5ff' fill-opacity='0.3'/%3E%3Ccircle cx='60' cy='30' r='2.5' fill='%23d4af37' fill-opacity='0.35'/%3E%3Ccircle cx='60' cy='90' r='2.5' fill='%23d4af37' fill-opacity='0.35'/%3E%3C/svg%3E");
             background-attachment: fixed;
             color: #ffffff;
             display: flex;
@@ -32,6 +31,68 @@
             padding: 45px 18px 80px;
             position: relative;
             overflow-x: hidden;
+        }
+
+        /* Màn hình chào kích hoạt nhạc */
+        .welcome-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 9, 13, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+            cursor: pointer;
+        }
+
+        .welcome-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(180deg, #FFF3B8 0%, #D4AF37 60%, #8C6814 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+        }
+
+        .enter-btn {
+            padding: 15px 34px;
+            border-radius: 99px;
+            background: linear-gradient(135deg, #ffe58f 0%, #d4af37 50%, #aa8218 100%);
+            color: #090b10;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 2px solid #fff3b8;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.55);
+            cursor: pointer;
+            animation: pulseGlow 1.8s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+            50% { transform: scale(1.04); box-shadow: 0 0 32px rgba(212, 175, 55, 0.85); }
         }
 
         /* Viền hoa văn khung góc trên đồng bộ ảnh bìa */
@@ -271,6 +332,13 @@
 </head>
 <body>
 
+    <!-- Màn hình chào chạm để bật nhạc ngay -->
+    <div id="welcome-screen" class="welcome-overlay">
+        <div class="welcome-logo">THANH MINH XX88</div>
+        <div class="welcome-sub">HỆ THỐNG DỊCH VỤ & GIẢI TRÍ 24/7</div>
+        <button type="button" class="enter-btn">CHẠM ĐỂ VÀO TRANG</button>
+    </div>
+
     <!-- Hoa văn khung viền công nghệ & vàng kim ở nền trên -->
     <svg class="bg-frame-top" viewBox="0 0 480 240" fill="none" xmlns="http://w3.org">
         <path d="M12 180V55L55 12H165L185 32H295L315 12H425L468 55V180" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.7"/>
@@ -320,21 +388,16 @@
                     </linearGradient>
                 </defs>
                 <circle cx="100" cy="100" r="100" fill="url(#bgAvt)"/>
-                <!-- Vòng mạch công nghệ -->
                 <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldText)" stroke-width="1.5" stroke-dasharray="14 6 3 6"/>
                 <circle cx="100" cy="100" r="78" fill="none" stroke="url(#cyanGlow)" stroke-width="1" stroke-opacity="0.7"/>
-                <!-- Khung viền họa tiết 4 góc -->
                 <path d="M100 10 L108 22 L100 28 L92 22 Z" fill="#00E5FF"/>
                 <path d="M100 190 L108 178 L100 172 L92 178 Z" fill="#00E5FF"/>
                 <path d="M10 100 L22 92 L28 100 L22 108 Z" fill="#D4AF37"/>
                 <path d="M190 100 L178 92 L172 100 L178 108 Z" fill="#D4AF37"/>
-                <!-- Chữ TM nghệ thuật sắc nét -->
                 <text x="100" y="96" text-anchor="middle" font-family="'Cinzel', serif" font-weight="900" font-size="52" fill="url(#goldText)" stroke="#00E5FF" stroke-width="0.6" letter-spacing="2">TM</text>
-                <!-- Đường gạch công nghệ giữa -->
                 <line x1="42" y1="108" x2="158" y2="108" stroke="url(#cyanGlow)" stroke-width="1.5"/>
                 <circle cx="42" cy="108" r="2.5" fill="#00E5FF"/>
                 <circle cx="158" cy="108" r="2.5" fill="#00E5FF"/>
-                <!-- Chữ XX88 sắc nét bên dưới -->
                 <text x="100" y="146" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="800" font-size="32" fill="#FFFFFF" stroke="url(#goldText)" stroke-width="1" letter-spacing="3">XX88</text>
             </svg>
         </div>
@@ -440,10 +503,10 @@
     </a>
 
     <script>
-        // Gắn đầy đủ 4 đường link
-        const gameLink = "http://gioithieu.xx88." + "city/?referralCode=xnv1225";
-        const admLink = "https://t." + "me/thanhminh211";
-        const groupLink = "https://t." + "me/vngsmrent_channel";
+        // Gắn đầy đủ các đường link
+        const gameLink = "http://xx88.city";
+        const admLink = "https://t.me";
+        const groupLink = "https://t.me";
 
         document.getElementById("btn-game").href = gameLink;
         document.getElementById("btn-adm").href = admLink;
@@ -451,32 +514,23 @@
         document.getElementById("btn-service").href = admLink;
         document.getElementById("btn-float").href = admLink;
 
-        // Xử lý tự động phát nhạc thông minh
+        // Xử lý màn hình chào & bật nhạc
+        const welcomeScreen = document.getElementById("welcome-screen");
         const audio = document.getElementById("bg-music");
         const musicBtn = document.getElementById("music-toggle");
         let isPlaying = false;
 
-        function startMusic() {
-            if (!isPlaying) {
-                audio.play().then(() => {
-                    isPlaying = true;
-                    musicBtn.classList.add("playing");
-                    removeInteractionListeners();
-                }).catch(() => {});
-            }
-        }
+        welcomeScreen.addEventListener("click", () => {
+            welcomeScreen.classList.add("hidden");
+            audio.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add("playing");
+            }).catch((err) => {
+                console.log("Không thể phát nhạc:", err);
+            });
+        });
 
-        function removeInteractionListeners() {
-            document.removeEventListener("click", startMusic);
-            document.removeEventListener("touchstart", startMusic);
-            document.removeEventListener("scroll", startMusic);
-        }
-
-        window.addEventListener("load", startMusic);
-        document.addEventListener("click", startMusic);
-        document.addEventListener("touchstart", startMusic);
-        document.addEventListener("scroll", startMusic);
-
+        // Nút bật/tắt nhạc góc trên trái
         musicBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             if (isPlaying) {
